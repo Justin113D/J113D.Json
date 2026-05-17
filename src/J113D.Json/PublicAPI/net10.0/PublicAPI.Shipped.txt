@@ -1,51 +1,54 @@
 ﻿#nullable enable
 abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.CheckTypeMatches(TKey key) -> bool
-abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.CreateTarget(System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values) -> TTarget
-abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.ParentConverter.get -> J113D.Json.ParentJsonObjectConverter<TKey, TBase>
-abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.ReadTargetValue(ref System.Text.Json.Utf8JsonReader reader, string propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values, System.Text.Json.JsonSerializerOptions options) -> object
-abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.TargetPropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string, J113D.Json.PropertyDefinition>
-abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.WriteTargetValues(System.Text.Json.Utf8JsonWriter writer, TTarget value, System.Text.Json.JsonSerializerOptions options) -> void
+abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.CreateTarget(System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values) -> TTarget
+abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.ParentConverter.get -> J113D.Json.ParentJsonObjectConverter<TKey, TBase>!
+abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.ReadTargetValue(ref System.Text.Json.Utf8JsonReader reader, string! propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values, System.Text.Json.JsonSerializerOptions! options) -> object?
+abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.TargetPropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>!
+abstract J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.WriteTargetValues(System.Text.Json.Utf8JsonWriter! writer, TTarget value, System.Text.Json.JsonSerializerOptions! options) -> void
 abstract J113D.Json.JsonObjectConverter<T>.CreateRaw(ref J113D.Json.JsonObjectReaderInstance readerInstance) -> T
-abstract J113D.Json.JsonObjectConverter<T>.PropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string, J113D.Json.PropertyDefinition>
-abstract J113D.Json.JsonObjectConverter<T>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string propertyName, System.Text.Json.JsonSerializerOptions options) -> object
-abstract J113D.Json.JsonObjectConverter<T>.WriteValues(System.Text.Json.Utf8JsonWriter writer, T value, System.Text.Json.JsonSerializerOptions options) -> void
-abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.CreateBase(System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values) -> TBase
-abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.CreateConverters() -> System.Collections.Generic.Dictionary<TKey, J113D.Json.IChildJsonConverter<TBase>>
+abstract J113D.Json.JsonObjectConverter<T>.PropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>!
+abstract J113D.Json.JsonObjectConverter<T>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string! propertyName, System.Text.Json.JsonSerializerOptions! options) -> object?
+abstract J113D.Json.JsonObjectConverter<T>.WriteValues(System.Text.Json.Utf8JsonWriter! writer, T value, System.Text.Json.JsonSerializerOptions! options) -> void
+abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.CreateBase(System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values) -> TBase
+abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.CreateConverters() -> System.Collections.Generic.Dictionary<TKey, J113D.Json.IChildJsonConverter<TBase>!>!
 abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.GetKeyFromValue(TBase value) -> TKey
-abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.KeyPropertyName.get -> string
-abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.ReadBaseValue(ref System.Text.Json.Utf8JsonReader reader, string propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values, System.Text.Json.JsonSerializerOptions options) -> object
-abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.WriteBaseValues(System.Text.Json.Utf8JsonWriter writer, TBase value, System.Text.Json.JsonSerializerOptions options) -> void
-abstract J113D.Json.SimpleJsonObjectConverter<T>.Create(System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values) -> T
-abstract J113D.Json.SimpleJsonObjectConverter<T>.ReadValue(ref System.Text.Json.Utf8JsonReader reader, string propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values, System.Text.Json.JsonSerializerOptions options) -> object
+abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.KeyPropertyName.get -> string!
+abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.ReadBaseValue(ref System.Text.Json.Utf8JsonReader reader, string! propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values, System.Text.Json.JsonSerializerOptions! options) -> object?
+abstract J113D.Json.ParentJsonObjectConverter<TKey, TBase>.WriteBaseValues(System.Text.Json.Utf8JsonWriter! writer, TBase value, System.Text.Json.JsonSerializerOptions! options) -> void
+abstract J113D.Json.SimpleJsonObjectConverter<T>.Create(System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values) -> T
+abstract J113D.Json.SimpleJsonObjectConverter<T>.ReadValue(ref System.Text.Json.Utf8JsonReader reader, string! propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values, System.Text.Json.JsonSerializerOptions! options) -> object?
 J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>
 J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.ChildJsonObjectConverter() -> void
 J113D.Json.IChildJsonConverter<T>
-J113D.Json.IChildJsonConverter<T>.Create(System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values) -> T
-J113D.Json.IChildJsonConverter<T>.PolyPropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string, J113D.Json.PropertyDefinition>
-J113D.Json.IChildJsonConverter<T>.ReadValue(ref System.Text.Json.Utf8JsonReader reader, string propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string, object> values, System.Text.Json.JsonSerializerOptions options) -> object
-J113D.Json.IChildJsonConverter<T>.WriteValues(System.Text.Json.Utf8JsonWriter writer, T value, System.Text.Json.JsonSerializerOptions options) -> void
+J113D.Json.IChildJsonConverter<T>.Create(System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values) -> T
+J113D.Json.IChildJsonConverter<T>.PolyPropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>!
+J113D.Json.IChildJsonConverter<T>.ReadValue(ref System.Text.Json.Utf8JsonReader reader, string! propertyName, System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>! values, System.Text.Json.JsonSerializerOptions! options) -> object?
+J113D.Json.IChildJsonConverter<T>.WriteValues(System.Text.Json.Utf8JsonWriter! writer, T value, System.Text.Json.JsonSerializerOptions! options) -> void
 J113D.Json.InvalidPropertyException
 J113D.Json.InvalidPropertyException.InvalidPropertyException() -> void
+J113D.Json.IReferenceable
+J113D.Json.IReferenceable.ReferenceName.get -> string!
+J113D.Json.IReferenceable.ReferenceName.set -> void
 J113D.Json.JsonObjectConverter<T>
 J113D.Json.JsonObjectConverter<T>.JsonObjectConverter() -> void
 J113D.Json.JsonObjectReaderInstance
-J113D.Json.JsonObjectReaderInstance.AddPropertyDefinitions(System.Collections.ObjectModel.ReadOnlyDictionary<string, J113D.Json.PropertyDefinition> propertyDefinitions) -> void
-J113D.Json.JsonObjectReaderInstance.CurrentChildConverter.get -> object
+J113D.Json.JsonObjectReaderInstance.AddPropertyDefinitions(System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>! propertyDefinitions) -> void
+J113D.Json.JsonObjectReaderInstance.CurrentChildConverter.get -> object?
 J113D.Json.JsonObjectReaderInstance.CurrentChildConverter.set -> void
-J113D.Json.JsonObjectReaderInstance.CurrentChildKey.get -> object
+J113D.Json.JsonObjectReaderInstance.CurrentChildKey.get -> object?
 J113D.Json.JsonObjectReaderInstance.CurrentChildKey.set -> void
-J113D.Json.JsonObjectReaderInstance.CurrentPropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string, J113D.Json.PropertyDefinition>
+J113D.Json.JsonObjectReaderInstance.CurrentPropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>!
 J113D.Json.JsonObjectReaderInstance.JsonObjectReaderInstance() -> void
-J113D.Json.JsonObjectReaderInstance.JsonObjectReaderInstance(System.Collections.ObjectModel.ReadOnlyDictionary<string, J113D.Json.PropertyDefinition> propertyDefinitions, System.Collections.Generic.Dictionary<string, object> values) -> void
-J113D.Json.JsonObjectReaderInstance.Values.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string, object>
+J113D.Json.JsonObjectReaderInstance.JsonObjectReaderInstance(System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>! propertyDefinitions, System.Collections.Generic.Dictionary<string!, object?>! values) -> void
+J113D.Json.JsonObjectReaderInstance.Values.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>!
 J113D.Json.ParentJsonObjectConverter<TKey, TBase>
 J113D.Json.ParentJsonObjectConverter<TKey, TBase>.ParentJsonObjectConverter() -> void
 J113D.Json.PropertyDefinition
-J113D.Json.PropertyDefinition.Default.get -> object
+J113D.Json.PropertyDefinition.Default.get -> object?
 J113D.Json.PropertyDefinition.Nullable.get -> bool
 J113D.Json.PropertyDefinition.PropertyDefinition() -> void
-J113D.Json.PropertyDefinition.PropertyDefinition(J113D.Json.PropertyTokenType type, object fallback) -> void
-J113D.Json.PropertyDefinition.PropertyDefinition(J113D.Json.PropertyTokenType type, object fallback, bool nullable) -> void
+J113D.Json.PropertyDefinition.PropertyDefinition(J113D.Json.PropertyTokenType type, object? fallback) -> void
+J113D.Json.PropertyDefinition.PropertyDefinition(J113D.Json.PropertyTokenType type, object? fallback, bool nullable) -> void
 J113D.Json.PropertyDefinition.Type.get -> J113D.Json.PropertyTokenType
 J113D.Json.PropertyTokenType
 J113D.Json.PropertyTokenType.Any = J113D.Json.PropertyTokenType.Bool | J113D.Json.PropertyTokenType.Number | J113D.Json.PropertyTokenType.Object | J113D.Json.PropertyTokenType.Array | J113D.Json.PropertyTokenType.String -> J113D.Json.PropertyTokenType
@@ -56,15 +59,15 @@ J113D.Json.PropertyTokenType.Object = 4 -> J113D.Json.PropertyTokenType
 J113D.Json.PropertyTokenType.String = 16 -> J113D.Json.PropertyTokenType
 J113D.Json.SimpleJsonObjectConverter<T>
 J113D.Json.SimpleJsonObjectConverter<T>.SimpleJsonObjectConverter() -> void
-override J113D.Json.SimpleJsonObjectConverter<T>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string propertyName, System.Text.Json.JsonSerializerOptions options) -> object
+override J113D.Json.SimpleJsonObjectConverter<T>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string! propertyName, System.Text.Json.JsonSerializerOptions! options) -> object?
 override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.CreateRaw(ref J113D.Json.JsonObjectReaderInstance readerInstance) -> TTarget
-override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.PropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string, J113D.Json.PropertyDefinition>
-override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string propertyName, System.Text.Json.JsonSerializerOptions options) -> object
-override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.WriteValues(System.Text.Json.Utf8JsonWriter writer, TTarget value, System.Text.Json.JsonSerializerOptions options) -> void
-override sealed J113D.Json.JsonObjectConverter<T>.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> T
-override sealed J113D.Json.JsonObjectConverter<T>.Write(System.Text.Json.Utf8JsonWriter writer, T value, System.Text.Json.JsonSerializerOptions options) -> void
+override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.PropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>!
+override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string! propertyName, System.Text.Json.JsonSerializerOptions! options) -> object?
+override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.WriteValues(System.Text.Json.Utf8JsonWriter! writer, TTarget value, System.Text.Json.JsonSerializerOptions! options) -> void
+override sealed J113D.Json.JsonObjectConverter<T>.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> T?
+override sealed J113D.Json.JsonObjectConverter<T>.Write(System.Text.Json.Utf8JsonWriter! writer, T value, System.Text.Json.JsonSerializerOptions! options) -> void
 override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.CreateRaw(ref J113D.Json.JsonObjectReaderInstance readerInstance) -> TBase
-override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string propertyName, System.Text.Json.JsonSerializerOptions options) -> object
-override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.WriteValues(System.Text.Json.Utf8JsonWriter writer, TBase value, System.Text.Json.JsonSerializerOptions options) -> void
+override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string! propertyName, System.Text.Json.JsonSerializerOptions! options) -> object?
+override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.WriteValues(System.Text.Json.Utf8JsonWriter! writer, TBase value, System.Text.Json.JsonSerializerOptions! options) -> void
 override sealed J113D.Json.SimpleJsonObjectConverter<T>.CreateRaw(ref J113D.Json.JsonObjectReaderInstance readerInstance) -> T
 virtual J113D.Json.JsonObjectConverter<T>.ErrorOnUnknownProperty.get -> bool

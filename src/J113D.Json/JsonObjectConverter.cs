@@ -1,5 +1,4 @@
-﻿using SA3D.Common.Lookup;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
@@ -19,7 +18,7 @@ namespace J113D.Json
 		/// </summary>
 		protected virtual bool ErrorOnUnknownProperty => true;
 
-		private readonly bool _isLabel = typeof(ILabel).IsAssignableFrom(typeof(T));
+		private readonly bool _isReferenceable = typeof(IReferenceable).IsAssignableFrom(typeof(T));
 
 		/// <summary>
 		/// Property definitions; Expected json token type (if expected) and the default value, if the propery is not in the object.
@@ -29,11 +28,11 @@ namespace J113D.Json
 		/// <inheritdoc/>
 		public sealed override T? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
 		{
-			if(_isLabel && reader.TokenType == JsonTokenType.String)
+			if(_isReferenceable && reader.TokenType == JsonTokenType.String)
 			{
 				if(options.ReferenceHandler == null)
 				{
-					throw new JsonException("Trying to read by label without a reference handler!");
+					throw new JsonException("Trying to read by reference without a reference handler!");
 				}
 
 				ReferenceResolver resolver = options.ReferenceHandler.CreateResolver();
@@ -45,7 +44,7 @@ namespace J113D.Json
 				}
 				else
 				{
-					throw new JsonException($"Trying to read label with type \"{typeof(T)}\" but received type \"{resolved.GetType()}\"!");
+					throw new JsonException($"Trying to read reference with type \"{typeof(T)}\" but received type \"{resolved.GetType()}\"!");
 				}
 			}
 
@@ -112,10 +111,10 @@ namespace J113D.Json
 				}
 			}
 
-			if(result is ILabel label && options.ReferenceHandler != null)
+			if(result is IReferenceable reference && options.ReferenceHandler != null)
 			{
 				ReferenceResolver resolver = options.ReferenceHandler.CreateResolver();
-				resolver.AddReference(label.Label, result);
+				resolver.AddReference(reference.ReferenceName, result);
 			}
 
 			return result;
@@ -184,7 +183,7 @@ namespace J113D.Json
 				writer.WriteEndObject();
 			}
 
-			if(value is ILabel label && options.ReferenceHandler != null)
+			if(value is IReferenceable reference && options.ReferenceHandler != null)
 			{
 				ReferenceResolver resolver = options.ReferenceHandler.CreateResolver();
 
@@ -196,10 +195,10 @@ namespace J113D.Json
 				}
 				else
 				{
-					string prevLabel = label.Label;
-					label.Label = key;
+					string prevLabel = reference.ReferenceName;
+					reference.ReferenceName = key;
 					write();
-					label.Label = prevLabel;
+					reference.ReferenceName = prevLabel;
 				}
 			}
 			else

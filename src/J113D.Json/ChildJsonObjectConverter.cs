@@ -12,9 +12,9 @@ namespace J113D.Json
 	/// <typeparam name="TKey">Type of the key.</typeparam>
 	/// <typeparam name="TTarget">Type of object to convert.</typeparam>
 	/// <typeparam name="TBase">The Polymorphic type to handle.</typeparam>
-	public abstract class ChildJsonObjectConverter<TKey, TTarget, TBase> : JsonObjectConverter<TTarget>, IChildJsonConverter<TBase> 
-		where TTarget : notnull, TBase 
-		where TBase : notnull 
+	public abstract class ChildJsonObjectConverter<TKey, TTarget, TBase> : JsonObjectConverter<TTarget>, IChildJsonConverter<TBase>
+		where TTarget : notnull, TBase
+		where TBase : notnull
 		where TKey : notnull
 	{
 		/// <summary>
