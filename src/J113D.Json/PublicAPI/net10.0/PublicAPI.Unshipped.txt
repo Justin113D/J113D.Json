@@ -1,9 +1,1 @@
-﻿J113D.Json.JsonReferenceHandler
-J113D.Json.JsonReferenceHandler.JsonReferenceHandler() -> void
-J113D.Json.JsonReferenceHandler.Reset() -> void
-J113D.Json.JsonReferenceResolver
-J113D.Json.JsonReferenceResolver.JsonReferenceResolver() -> void
-override J113D.Json.JsonReferenceHandler.CreateResolver() -> J113D.Json.JsonReferenceResolver!
-override J113D.Json.JsonReferenceResolver.AddReference(string! referenceId, object! value) -> void
-override J113D.Json.JsonReferenceResolver.GetReference(object! value, out bool alreadyExists) -> string!
-override J113D.Json.JsonReferenceResolver.ResolveReference(string! referenceId) -> object!
+﻿

@@ -41,6 +41,11 @@ J113D.Json.JsonObjectReaderInstance.CurrentPropertyDefinitions.get -> System.Col
 J113D.Json.JsonObjectReaderInstance.JsonObjectReaderInstance() -> void
 J113D.Json.JsonObjectReaderInstance.JsonObjectReaderInstance(System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>! propertyDefinitions, System.Collections.Generic.Dictionary<string!, object?>! values) -> void
 J113D.Json.JsonObjectReaderInstance.Values.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, object?>!
+J113D.Json.JsonReferenceHandler
+J113D.Json.JsonReferenceHandler.JsonReferenceHandler() -> void
+J113D.Json.JsonReferenceHandler.Reset() -> void
+J113D.Json.JsonReferenceResolver
+J113D.Json.JsonReferenceResolver.JsonReferenceResolver() -> void
 J113D.Json.ParentJsonObjectConverter<TKey, TBase>
 J113D.Json.ParentJsonObjectConverter<TKey, TBase>.ParentJsonObjectConverter() -> void
 J113D.Json.PropertyDefinition
@@ -59,6 +64,10 @@ J113D.Json.PropertyTokenType.Object = 4 -> J113D.Json.PropertyTokenType
 J113D.Json.PropertyTokenType.String = 16 -> J113D.Json.PropertyTokenType
 J113D.Json.SimpleJsonObjectConverter<T>
 J113D.Json.SimpleJsonObjectConverter<T>.SimpleJsonObjectConverter() -> void
+override J113D.Json.JsonReferenceHandler.CreateResolver() -> J113D.Json.JsonReferenceResolver!
+override J113D.Json.JsonReferenceResolver.AddReference(string! referenceId, object! value) -> void
+override J113D.Json.JsonReferenceResolver.GetReference(object! value, out bool alreadyExists) -> string!
+override J113D.Json.JsonReferenceResolver.ResolveReference(string! referenceId) -> object!
 override J113D.Json.SimpleJsonObjectConverter<T>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string! propertyName, System.Text.Json.JsonSerializerOptions! options) -> object?
 override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.CreateRaw(ref J113D.Json.JsonObjectReaderInstance readerInstance) -> TTarget
 override sealed J113D.Json.ChildJsonObjectConverter<TKey, TTarget, TBase>.PropertyDefinitions.get -> System.Collections.ObjectModel.ReadOnlyDictionary<string!, J113D.Json.PropertyDefinition>!
