@@ -30,21 +30,24 @@ namespace J113D.Json
 		{
 			if(_isReferenceable && reader.TokenType == JsonTokenType.String)
 			{
-				if(options.ReferenceHandler == null)
+				if(!options.TryGetReferenceManager(out ReferenceManager? manager))
 				{
 					throw new JsonException("Trying to read by reference without a reference handler!");
 				}
 
-				ReferenceResolver resolver = options.ReferenceHandler.CreateResolver();
-				object resolved = resolver.ResolveReference(reader.GetString()!);
+				string name = reader.GetString()!;
 
-				if(typeof(T).IsAssignableFrom(resolved.GetType()))
+				if(!manager.References.TryGetValue(name, out IReferenceable? reference))
 				{
-					return (T)resolved;
+					throw new JsonException($"No reference by the name of \"{name}\" has been read yet!");
+				}
+				else if(!typeof(T).IsAssignableFrom(reference.GetType()))
+				{
+					throw new JsonException($"Trying to read reference with type \"{typeof(T)}\" but received type \"{reference.GetType()}\"!");
 				}
 				else
 				{
-					throw new JsonException($"Trying to read reference with type \"{typeof(T)}\" but received type \"{resolved.GetType()}\"!");
+					return (T)reference;
 				}
 			}
 
@@ -111,10 +114,11 @@ namespace J113D.Json
 				}
 			}
 
-			if(result is IReferenceable reference && options.ReferenceHandler != null)
+			if(result is IReferenceable reference2 
+				&& options.TryGetReferenceManager(out ReferenceManager? manager2) 
+				&& !manager2.References.TryAdd(reference2.ReferenceName, reference2))
 			{
-				ReferenceResolver resolver = options.ReferenceHandler.CreateResolver();
-				resolver.AddReference(reference.ReferenceName, result);
+				throw new JsonException($"A reference with the name of \"{reference2.ReferenceName}\" has already been added!");
 			}
 
 			return result;
@@ -183,23 +187,11 @@ namespace J113D.Json
 				writer.WriteEndObject();
 			}
 
-			if(value is IReferenceable reference && options.ReferenceHandler != null)
+			if(value is IReferenceable reference 
+				&& options.TryGetReferenceManager(out ReferenceManager? manager)
+				&& !manager.References.TryAdd(reference.ReferenceName, reference))
 			{
-				ReferenceResolver resolver = options.ReferenceHandler.CreateResolver();
-
-				string key = resolver.GetReference(value, out bool alreadyExists);
-				if(alreadyExists)
-				{
-					writer.WriteStringValue(key);
-					return;
-				}
-				else
-				{
-					string prevLabel = reference.ReferenceName;
-					reference.ReferenceName = key;
-					write();
-					reference.ReferenceName = prevLabel;
-				}
+				writer.WriteStringValue(reference.ReferenceName);
 			}
 			else
 			{

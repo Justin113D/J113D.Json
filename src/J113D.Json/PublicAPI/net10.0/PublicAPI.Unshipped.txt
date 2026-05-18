@@ -1,1 +1,2 @@
-﻿
+﻿J113D.Json.ReferenceExtensions
+static J113D.Json.ReferenceExtensions.SetupReferenceManager(this System.Text.Json.JsonSerializerOptions! options) -> void

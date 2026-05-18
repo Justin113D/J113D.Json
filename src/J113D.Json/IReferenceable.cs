@@ -9,6 +9,6 @@
 		/// <summary>
 		/// Name by which the object can be referenced
 		/// </summary>
-		public string ReferenceName { get; set; }
+		public string ReferenceName { get; }
 	}
 }
