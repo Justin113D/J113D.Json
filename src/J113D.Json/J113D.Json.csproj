@@ -11,7 +11,7 @@
 		<Title>J113D Json Library</Title>
 		<Product>J113D Json Library</Product>
 		<Description>Slightly more advanced templates and interfaces for implementing Json logic</Description>
-		<Version>1.1.0</Version>
+		<Version>1.1.1</Version>
 		<RepositoryUrl>https://github.com/Justin113D/J113D.Json</RepositoryUrl>
 		<PackageProjectUrl>https://github.com/Justin113D/J113D.Json</PackageProjectUrl>
 		<PackageId>J113D.Json</PackageId>
