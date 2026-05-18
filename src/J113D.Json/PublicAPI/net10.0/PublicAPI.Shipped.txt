@@ -56,6 +56,7 @@ J113D.Json.PropertyTokenType.Bool = 1 -> J113D.Json.PropertyTokenType
 J113D.Json.PropertyTokenType.Number = 2 -> J113D.Json.PropertyTokenType
 J113D.Json.PropertyTokenType.Object = 4 -> J113D.Json.PropertyTokenType
 J113D.Json.PropertyTokenType.String = 16 -> J113D.Json.PropertyTokenType
+J113D.Json.ReferenceExtensions
 J113D.Json.SimpleJsonObjectConverter<T>
 J113D.Json.SimpleJsonObjectConverter<T>.SimpleJsonObjectConverter() -> void
 override J113D.Json.SimpleJsonObjectConverter<T>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string! propertyName, System.Text.Json.JsonSerializerOptions! options) -> object?
@@ -69,4 +70,5 @@ override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.CreateRaw(ref 
 override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.ReadValueRaw(ref System.Text.Json.Utf8JsonReader reader, ref J113D.Json.JsonObjectReaderInstance readerInstance, string! propertyName, System.Text.Json.JsonSerializerOptions! options) -> object?
 override sealed J113D.Json.ParentJsonObjectConverter<TKey, TBase>.WriteValues(System.Text.Json.Utf8JsonWriter! writer, TBase value, System.Text.Json.JsonSerializerOptions! options) -> void
 override sealed J113D.Json.SimpleJsonObjectConverter<T>.CreateRaw(ref J113D.Json.JsonObjectReaderInstance readerInstance) -> T
+static J113D.Json.ReferenceExtensions.SetupReferenceManager(this System.Text.Json.JsonSerializerOptions! options) -> void
 virtual J113D.Json.JsonObjectConverter<T>.ErrorOnUnknownProperty.get -> bool
