@@ -1,1 +1,4 @@
-﻿
+﻿J113D.Json.InterfaceJsonSerializer<T>
+J113D.Json.InterfaceJsonSerializer<T>.InterfaceJsonSerializer() -> void
+override J113D.Json.InterfaceJsonSerializer<T>.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> T?
+override J113D.Json.InterfaceJsonSerializer<T>.Write(System.Text.Json.Utf8JsonWriter! writer, T value, System.Text.Json.JsonSerializerOptions! options) -> void
